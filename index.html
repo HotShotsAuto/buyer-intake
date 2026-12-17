@@ -68,13 +68,7 @@
       .lede { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
       .lede strong { color: var(--ink); }
 
-      .codebar {
-        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        background: var(--chip-bg); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 10px 14px; margin: 16px 0 4px; font-size: 15px;
-      }
-      .codebar .code { font-weight: 800; letter-spacing: .06em; font-size: 17px; }
-      .codebar .note { color: var(--ink-soft); font-size: 13.5px; }
+      
 
       section.card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -200,11 +194,7 @@
         <p class="lede">Fill this in at home before you come in, and we will have your paperwork started when you arrive. <strong>Type your name exactly as it appears on your driver's license.</strong> Add photos of your license and your insurance card below. When you tap Send at the bottom, your answers and your photos go <strong>directly to HotShots</strong> and are saved into your deal folder. No email is needed and nothing is sent by email. Photos are sent at their full original resolution, never resized or compressed, so the small print stays readable.</p>
       </header>
 
-      <div class="codebar" id="codeBar">
-        <span>Intake code:</span>
-        <span class="code" id="codeValue">—</span>
-        <span class="note" id="codeNote"></span>
-      </div>
+      
 
       <form id="intakeForm" novalidate>
         <section class="card">
@@ -449,10 +439,7 @@
           </div>
         </section>
 
-        <div class="field hidden" id="codeFieldWrap" style="margin-top:16px;">
-          <label for="codeInput">Intake code <span class="opt">(from your email from us, if you have one)</span></label>
-          <input id="codeInput" name="codeInput" type="text" autocapitalize="characters" placeholder="HS-XXXXXX" style="width:100%; min-height:46px; padding:10px 12px; font-size:16px; border:1.5px solid var(--line); border-radius:9px; background:var(--field-bg); color:var(--ink); font-family:inherit;" />
-        </div>
+        
 
         <div class="banner warn" id="errorBanner" role="alert">
           <p class="big">A few boxes still need attention</p>
@@ -510,29 +497,7 @@
         fillStates(document.getElementById("state"), "CO");
         fillStates(document.getElementById("mState"), "CO");
 
-        // Intake code: from the link (?code=HS-XXXXXX), shown read-only when present.
-        var params = new URLSearchParams(window.location.search);
-        var code = (params.get("code") || "").trim().toUpperCase();
-        var codeValue = document.getElementById("codeValue");
-        var codeNote = document.getElementById("codeNote");
-        var codeFieldWrap = document.getElementById("codeFieldWrap");
-        var codeInput = document.getElementById("codeInput");
-        if (code) {
-          codeValue.textContent = code;
-          codeNote.textContent = "from your email — it is already attached to your answers below.";
-        } else {
-          codeValue.textContent = "None";
-          codeNote.textContent = "if your email from us included a code, type it in the box near the bottom.";
-          codeFieldWrap.classList.remove("hidden");
-        }
-        function currentCode() {
-          if (code) return code;
-          return (codeInput.value || "").trim().toUpperCase();
-        }
-        codeInput.addEventListener("input", function () {
-          var v = currentCode();
-          codeValue.textContent = v ? v : "None";
-        });
+        
 
         var noMiddle = document.getElementById("noMiddle");
         var middleField = document.getElementById("middleName").closest(".field");
@@ -761,10 +726,10 @@
         }
 
         function buildSummary() {
-          var c = currentCode();
+          
           var lines = [];
           lines.push("HOTSHOTS AUTOMOTIVE - BUYER INTAKE");
-          lines.push("Intake code: " + (c || "(none given)"));
+          
           lines.push("");
           lines.push("Name (exactly as on driver's license):");
           lines.push("  First: " + val("firstName"));
@@ -812,9 +777,9 @@
 
         // Direct send to the HotShots receiver (a Google Apps Script web app
         // deployed under the shop's Google account). The receiver creates or
-        // reuses the deal folder "<LAST>-<FIRST>-INTAKE-<CODE>" inside
+        // reuses the deal folder "<LAST>-<FIRST>-INTAKE" inside
         // CAR DEALS - sold paperwork in Drive, writes the answers as
-        // "BUYER INTAKE ANSWERS - <CODE>.txt", and saves one Drive file per
+        // "BUYER INTAKE ANSWERS.txt", and saves one Drive file per
         // photo at full original resolution. There is no email step.
         //
         // The page is cross-origin to script.google.com, so the POST is sent
@@ -859,8 +824,8 @@
         ];
         function buildPayload() {
           var params = new URLSearchParams();
-          var c = currentCode();
-          params.set("code", c);
+          
+          
           params.set("firstName", val("firstName"));
           params.set("middleName", noMiddle.checked ? "(none on license)" : val("middleName"));
           params.set("lastName", val("lastName"));
@@ -1019,8 +984,8 @@
         downloadBtn.addEventListener("click", function () {
           try {
             summaryOut.value = buildSummary();
-            var c = currentCode();
-            var name = "HotShots-buyer-intake" + (c ? "-" + c : "") + ".txt";
+            
+            var name = "HotShots-buyer-intake.txt";
             var blob = new Blob([summaryOut.value], { type: "text/plain;charset=utf-8" });
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
