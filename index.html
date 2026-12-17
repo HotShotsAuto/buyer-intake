@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HotShots Buyer Intake</title>
+    <style>
+      :root {
+        --bg: #f4f5f6;
+        --surface: #ffffff;
+        --ink: #17191c;
+        --ink-soft: #4c5257;
+        --line: #d8dbde;
+        --field-bg: #ffffff;
+        --accent: #c8102e;
+        --accent-dark: #a50d26;
+        --accent-ink: #ffffff;
+        --ok-bg: #e7f4ec;
+        --ok-line: #2e7d4f;
+        --ok-ink: #14532d;
+        --warn-bg: #fdf3e3;
+        --warn-line: #b97f16;
+        --warn-ink: #6b4a05;
+        --err: #b3261e;
+        --chip-bg: #eceef0;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101214;
+          --surface: #1a1d20;
+          --ink: #f0f1f2;
+          --ink-soft: #a9b0b6;
+          --line: #33383d;
+          --field-bg: #121416;
+          --accent: #e3324f;
+          --accent-dark: #c8102e;
+          --ok-bg: #123324;
+          --ok-line: #3d9c68;
+          --ok-ink: #a7e3c0;
+          --warn-bg: #3a2c10;
+          --warn-line: #c99a2e;
+          --warn-ink: #f0d48a;
+          --err: #ff8a80;
+          --chip-bg: #26292d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+
+      header.top { margin-bottom: 18px; }
+      .brand {
+        font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 { font-size: 26px; line-height: 1.15; margin: 4px 0 8px; font-weight: 800; }
+      .lede { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+      .lede strong { color: var(--ink); }
+
+      .codebar {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 10px 14px; margin: 16px 0 4px; font-size: 15px;
+      }
+      .codebar .code { font-weight: 800; letter-spacing: .06em; font-size: 17px; }
+      .codebar .note { color: var(--ink-soft); font-size: 13.5px; }
+
+      section.card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 16px 20px; margin-top: 16px;
+      }
+      section.card h2 { font-size: 17px; margin: 0 0 4px; font-weight: 750; }
+      section.card .hint { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 14px; }
+
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid .full { grid-column: 1 / -1; }
+      @media (max-width: 460px) {
+        .grid { grid-template-columns: 1fr; }
+        .grid .half { grid-column: 1 / -1; }
+      }
+      .field label {
+        display: block; font-size: 13.5px; font-weight: 650; margin-bottom: 5px;
+      }
+      .field label .opt { font-weight: 400; color: var(--ink-soft); }
+      .field input, .field select {
+        width: 100%; min-height: 46px; padding: 10px 12px; font-size: 16px;
+        border: 1.5px solid var(--line); border-radius: 9px; background: var(--field-bg); color: var(--ink);
+        font-family: inherit;
+      }
+      .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .field.invalid input, .field.invalid select { border-color: var(--err); }
+      .field .msg { display: none; color: var(--err); font-size: 13px; margin-top: 4px; }
+      .field.invalid .msg { display: block; }
+
+      .checkrow {
+        display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
+        font-size: 15px; cursor: pointer; padding: 6px 0; min-height: 36px;
+      }
+      .checkrow input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); flex: none; }
+      #mailingFields { margin-top: 12px; }
+
+      .upload-block { margin-top: 18px; }
+      .upload-block h3 { font-size: 15.5px; margin: 0 0 4px; font-weight: 750; }
+      .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .upload-grid { grid-template-columns: 1fr; } }
+      .upload {
+        border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px; background: var(--field-bg);
+      }
+      .upload.invalid { border-color: var(--err); border-style: solid; }
+      .upload-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .upload-title { font-size: 14.5px; font-weight: 700; }
+      .upload-req { font-size: 12.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .upload-req.opt { color: var(--ink-soft); font-weight: 500; }
+      .upload-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .upload-btn {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+        padding: 9px 14px; border-radius: 9px; cursor: pointer; font-size: 14.5px; font-weight: 700;
+        background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--accent);
+      }
+      .upload-btn.alt { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .upload-btn:active { background: var(--accent-dark); }
+      .upload-btn.alt:active { background: var(--chip-bg); }
+      .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .upload-empty { color: var(--ink-soft); font-size: 13.5px; margin-top: 10px; }
+      .upload-preview { margin-top: 10px; }
+      .upload-preview img {
+        display: block; width: 100%; max-height: 190px; object-fit: contain;
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 8px;
+      }
+      .file-meta { font-size: 13px; color: var(--ink-soft); margin-top: 7px; overflow-wrap: anywhere; }
+      .file-meta strong { color: var(--ink); }
+      .remove-btn {
+        margin-top: 8px; min-height: 40px; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-size: 14px; font-weight: 650; font-family: inherit;
+      }
+      .upload-error { display: none; color: var(--err); font-size: 13px; margin-top: 7px; }
+      .upload-error.show { display: block; }
+      .upload.is-off { opacity: .5; }
+      .upload.is-off .upload-btn { pointer-events: none; }
+
+      .actions { margin-top: 22px; }
+      button.primary {
+        width: 100%; min-height: 52px; border: 0; border-radius: 10px; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 17px; font-weight: 750; font-family: inherit; padding: 12px 16px;
+      }
+      button.primary:active { background: var(--accent-dark); }
+      a.mailbtn {
+        display: block; width: 100%; min-height: 52px; border-radius: 10px;
+        background: var(--accent); color: var(--accent-ink); text-align: center;
+        font-size: 17px; font-weight: 750; padding: 13px 16px; text-decoration: none;
+      }
+      a.mailbtn:active { background: var(--accent-dark); }
+      button.secondary {
+        width: 100%; min-height: 48px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer;
+        background: var(--surface); color: var(--ink);
+        font-size: 15.5px; font-weight: 650; font-family: inherit; padding: 10px 16px; margin-top: 10px;
+      }
+      .sendnote { color: var(--ink-soft); font-size: 13.5px; text-align: center; margin: 12px 4px 0; }
+
+      .banner { border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; font-size: 15px; border: 1.5px solid; display: none; }
+      .banner.show { display: block; }
+      .banner.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+      .banner.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+      .banner p { margin: 0 0 6px; }
+      .banner p:last-child { margin-bottom: 0; }
+      .banner .big { font-weight: 800; font-size: 16.5px; }
+
+      textarea#summaryOut {
+        width: 100%; min-height: 190px; margin-top: 12px; padding: 12px;
+        border: 1.5px solid var(--line); border-radius: 9px; background: var(--field-bg); color: var(--ink);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5;
+      }
+      .hidden { display: none !important; }
+
+      footer.shop {
+        margin-top: 26px; text-align: center; color: var(--ink-soft); font-size: 14px; line-height: 1.6;
+      }
+      footer.shop a { color: var(--accent); font-weight: 650; text-decoration: none; }
+      footer.shop .phone { display: inline-block; padding: 8px 4px; min-height: 36px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">HotShots Automotive</div>
+        <h1>Buyer information form</h1>
+        <p class="lede">Fill this in at home before you come in, and we will have your paperwork started when you arrive. <strong>Type your name exactly as it appears on your driver's license.</strong> Add photos of your license and your insurance card below. When you tap Send at the bottom, your answers and your photos go <strong>directly to HotShots</strong> and are saved into your deal folder. No email is needed and nothing is sent by email. Photos are sent at their full original resolution, never resized or compressed, so the small print stays readable.</p>
+      </header>
+
+      <div class="codebar" id="codeBar">
+        <span>Intake code:</span>
+        <span class="code" id="codeValue">—</span>
+        <span class="note" id="codeNote"></span>
+      </div>
+
+      <form id="intakeForm" novalidate>
+        <section class="card">
+          <h2>Your name, as on your license</h2>
+          <p class="hint">All three boxes, spelled the way your driver's license spells them.</p>
+          <div class="grid">
+            <div class="field" data-req>
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" />
+              <div class="msg">Please enter your first name as it appears on your license.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="middleName">Middle name <span class="opt">(leave blank if your license has none)</span></label>
+              <input id="middleName" name="middleName" type="text" autocomplete="additional-name" />
+              <div class="msg">Please enter your middle name, or check the box below if your license has none.</div>
+            </div>
+            <div class="field full" data-req>
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" />
+              <div class="msg">Please enter your last name as it appears on your license.</div>
+            </div>
+          </div>
+          <label class="checkrow">
+            <input type="checkbox" id="noMiddle" />
+            <span>My license has no middle name</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Your license / ID</h2>
+          <p class="hint">We use this for the title and registration paperwork.</p>
+          <div class="grid">
+            <div class="field" data-req>
+              <label for="dob">Date of birth</label>
+              <input id="dob" name="dob" type="date" autocomplete="bday" />
+              <div class="msg">Please enter your date of birth.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="idState">State that issued your ID</label>
+              <select id="idState" name="idState"></select>
+              <div class="msg">Please choose the state that issued your ID.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="idNumber">Driver license / ID number</label>
+              <input id="idNumber" name="idNumber" type="text" autocomplete="off" autocapitalize="characters" />
+              <div class="msg">Please enter the number exactly as printed on your license.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="idExp">ID expiration date</label>
+              <input id="idExp" name="idExp" type="date" />
+              <div class="msg">Please enter the expiration date printed on your license.</div>
+            </div>
+          </div>
+
+          <div class="upload-block">
+            <h3>Photo of your license</h3>
+            <p class="hint">Take a photo or choose one from your device. Lay the license flat, avoid glare, and make sure all four corners and all the text show. Your photo is sent exactly as taken, at its original full resolution. It is never resized or compressed, so the small print stays readable. When you tap Send, it goes directly to HotShots and is saved into your deal folder.</p>
+            <div class="upload-grid">
+              <div class="upload" data-upload="licenseFront" data-label="Front of driver's license photo">
+                <div class="upload-head"><span class="upload-title">Front of license</span><span class="upload-req">Needed</span></div>
+                <div class="upload-actions">
+                  <label class="upload-btn" for="licenseFrontCamera">Take photo</label>
+                  <input class="file-input" id="licenseFrontCamera" type="file" accept="image/*" capture="environment" />
+                  <label class="upload-btn alt" for="licenseFrontFile">Choose photo</label>
+                  <input class="file-input" id="licenseFrontFile" type="file" accept="image/*" />
+                </div>
+                <div class="upload-empty">No photo added yet</div>
+                <div class="upload-preview hidden">
+                  <img alt="Preview of the front of your driver's license" />
+                  <div class="file-meta"></div>
+                  <button type="button" class="remove-btn">Remove photo</button>
+                </div>
+                <div class="upload-error" role="alert"></div>
+              </div>
+              <div class="upload" data-upload="licenseBack" data-label="Back of driver's license photo">
+                <div class="upload-head"><span class="upload-title">Back of license</span><span class="upload-req opt">If easy to add</span></div>
+                <div class="upload-actions">
+                  <label class="upload-btn" for="licenseBackCamera">Take photo</label>
+                  <input class="file-input" id="licenseBackCamera" type="file" accept="image/*" capture="environment" />
+                  <label class="upload-btn alt" for="licenseBackFile">Choose photo</label>
+                  <input class="file-input" id="licenseBackFile" type="file" accept="image/*" />
+                </div>
+                <div class="upload-empty">No photo added yet</div>
+                <div class="upload-preview hidden">
+                  <img alt="Preview of the back of your driver's license" />
+                  <div class="file-meta"></div>
+                  <button type="button" class="remove-btn">Remove photo</button>
+                </div>
+                <div class="upload-error" role="alert"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Your home address</h2>
+          <p class="hint">The address where the vehicle will be registered, as shown on your license.</p>
+          <div class="grid">
+            <div class="field full" data-req>
+              <label for="street">Street address</label>
+              <input id="street" name="street" type="text" autocomplete="street-address" />
+              <div class="msg">Please enter your street address.</div>
+            </div>
+            <div class="field">
+              <label for="apt">Apt / unit <span class="opt">(optional)</span></label>
+              <input id="apt" name="apt" type="text" autocomplete="address-line2" />
+            </div>
+            <div class="field" data-req>
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" />
+              <div class="msg">Please enter your city.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="state">State</label>
+              <select id="state" name="state"></select>
+              <div class="msg">Please choose your state.</div>
+            </div>
+            <div class="field" data-req>
+              <label for="zip">ZIP code</label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" />
+              <div class="msg">Please enter your ZIP code.</div>
+            </div>
+          </div>
+
+          <label class="checkrow">
+            <input type="checkbox" id="mailingDiff" />
+            <span>My mailing address is different from the address above</span>
+          </label>
+          <div id="mailingFields" class="hidden">
+            <div class="grid">
+              <div class="field full">
+                <label for="mStreet">Mailing street address</label>
+                <input id="mStreet" name="mStreet" type="text" />
+              </div>
+              <div class="field">
+                <label for="mApt">Mailing apt / unit <span class="opt">(optional)</span></label>
+                <input id="mApt" name="mApt" type="text" />
+              </div>
+              <div class="field">
+                <label for="mCity">Mailing city</label>
+                <input id="mCity" name="mCity" type="text" />
+              </div>
+              <div class="field">
+                <label for="mState">Mailing state</label>
+                <select id="mState" name="mState"></select>
+              </div>
+              <div class="field">
+                <label for="mZip">Mailing ZIP code</label>
+                <input id="mZip" name="mZip" type="text" inputmode="numeric" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="insuranceSection">
+          <h2>Your insurance</h2>
+          <p class="hint">The company and policy details from your insurance card, plus a photo of the card itself.</p>
+          <label class="checkrow" style="margin-top:0;">
+            <input type="checkbox" id="noInsurance" />
+            <span>I do not have insurance coverage yet</span>
+          </label>
+          <div id="insuranceFields">
+            <div class="grid">
+              <div class="field" data-req>
+                <label for="insCompany">Insurance company</label>
+                <input id="insCompany" name="insCompany" type="text" autocomplete="off" />
+                <div class="msg">Please enter your insurance company, or check the box above if you have no coverage yet.</div>
+              </div>
+              <div class="field" data-req>
+                <label for="insPolicy">Policy number</label>
+                <input id="insPolicy" name="insPolicy" type="text" autocomplete="off" autocapitalize="characters" />
+                <div class="msg">Please enter the policy number from your insurance card.</div>
+              </div>
+              <div class="field" data-req>
+                <label for="insExp">Policy expiration date</label>
+                <input id="insExp" name="insExp" type="date" />
+                <div class="msg">Please enter the expiration date shown on your insurance card.</div>
+              </div>
+              <div class="field">
+                <label for="insAgent">Agent name <span class="opt">(optional)</span></label>
+                <input id="insAgent" name="insAgent" type="text" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="insPhone">Agent / company phone <span class="opt">(optional)</span></label>
+                <input id="insPhone" name="insPhone" type="tel" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="upload-block">
+              <h3>Photo of your insurance card</h3>
+              <p class="hint">Take a photo or choose one from your device. Make sure the company name, policy number, and dates are readable. Like the license photos, the card photo is sent at its original full resolution, never resized or compressed. When you tap Send, it goes directly to HotShots and is saved into your deal folder.</p>
+              <div class="upload-grid">
+                <div class="upload" data-upload="insuranceCardFront" data-label="Front of insurance card photo">
+                  <div class="upload-head"><span class="upload-title">Front of card</span><span class="upload-req">Needed</span></div>
+                  <div class="upload-actions">
+                    <label class="upload-btn" for="insuranceCardFrontCamera">Take photo</label>
+                    <input class="file-input" id="insuranceCardFrontCamera" type="file" accept="image/*" capture="environment" />
+                    <label class="upload-btn alt" for="insuranceCardFrontFile">Choose photo</label>
+                    <input class="file-input" id="insuranceCardFrontFile" type="file" accept="image/*" />
+                  </div>
+                  <div class="upload-empty">No photo added yet</div>
+                  <div class="upload-preview hidden">
+                    <img alt="Preview of the front of your insurance card" />
+                    <div class="file-meta"></div>
+                    <button type="button" class="remove-btn">Remove photo</button>
+                  </div>
+                  <div class="upload-error" role="alert"></div>
+                </div>
+                <div class="upload" data-upload="insuranceCardBack" data-label="Back of insurance card photo">
+                  <div class="upload-head"><span class="upload-title">Back of card</span><span class="upload-req opt">If it has policy details</span></div>
+                  <div class="upload-actions">
+                    <label class="upload-btn" for="insuranceCardBackCamera">Take photo</label>
+                    <input class="file-input" id="insuranceCardBackCamera" type="file" accept="image/*" capture="environment" />
+                    <label class="upload-btn alt" for="insuranceCardBackFile">Choose photo</label>
+                    <input class="file-input" id="insuranceCardBackFile" type="file" accept="image/*" />
+                  </div>
+                  <div class="upload-empty">No photo added yet</div>
+                  <div class="upload-preview hidden">
+                    <img alt="Preview of the back of your insurance card" />
+                    <div class="file-meta"></div>
+                    <button type="button" class="remove-btn">Remove photo</button>
+                  </div>
+                  <div class="upload-error" role="alert"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>How to reach you <span style="font-weight:400; color:var(--ink-soft); font-size:14px;">(optional)</span></h2>
+          <p class="hint">Only if you would like us to have them. Neither is required.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+          </div>
+        </section>
+
+        <div class="field hidden" id="codeFieldWrap" style="margin-top:16px;">
+          <label for="codeInput">Intake code <span class="opt">(from your email from us, if you have one)</span></label>
+          <input id="codeInput" name="codeInput" type="text" autocapitalize="characters" placeholder="HS-XXXXXX" style="width:100%; min-height:46px; padding:10px 12px; font-size:16px; border:1.5px solid var(--line); border-radius:9px; background:var(--field-bg); color:var(--ink); font-family:inherit;" />
+        </div>
+
+        <div class="banner warn" id="errorBanner" role="alert">
+          <p class="big">A few boxes still need attention</p>
+          <p id="errorList"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="sendBtn">Send my information to HotShots</button>
+          <p class="sendnote" id="sendStatus">This checks your answers, then sends them — together with your license and insurance card photos at full original resolution — directly to HotShots, where they are saved into your deal folder. No email is involved. Please keep this page open until you see the confirmation below. Sending photos can take a minute on a slow connection.</p>
+        </div>
+      </form>
+
+      <div class="banner ok" id="doneBanner" role="status">
+        <p class="big">Sent — thank you</p>
+        <p>Your information was sent directly to HotShots Automotive and is being saved into your deal folder, including your license and insurance card photos at full original resolution. You are done — no email is needed. If we need anything else, we will contact you. Questions? Call us at <strong>303-617-1125</strong>.</p>
+        <p>Your answers are shown below for your own records.</p>
+      </div>
+
+      <div class="banner warn" id="sendErrorBanner" role="alert">
+        <p class="big">Your information could not be sent</p>
+        <p>The send did not complete, so nothing was saved yet. Please check your connection and tap <strong>Send my information to HotShots</strong> again. Your answers and photos are still on this page — nothing is lost. If it still does not go through, call HotShots at <strong>303-617-1125</strong> and we will take your information another way.</p>
+      </div>
+
+      <div id="copyZone" class="hidden">
+        <textarea id="summaryOut" readonly aria-label="Your answers, for your records"></textarea>
+        <button type="button" class="secondary" id="copyBtn">Copy my answers (for my records)</button>
+        <button type="button" class="secondary" id="downloadBtn">Download my answers as a file</button>
+        <div id="photoSaveZone" class="hidden" style="margin-top:18px; border:1.5px solid var(--ok-line); background:var(--ok-bg); border-radius:12px; padding:14px 16px;">
+          <p style="margin:0 0 6px; font-weight:800; font-size:16px;">Your photos</p>
+          <p style="margin:0 0 10px; font-size:14px; color:var(--ink-soft);">These are the original files you added, at full original resolution. On a successful send they go directly to HotShots and are saved into your deal folder. Use Save original if you also want a copy of a file on your own device — it saves the untouched camera file, never a resized or compressed copy.</p>
+          <div id="photoSaveList"></div>
+        </div>
+      </div>
+
+      <footer class="shop">
+        HotShots Automotive<br />
+        15035 E Hinsdale Dr, Unit B, Centennial, CO 80112<br />
+        <a class="phone" href="tel:+13036171125">303-617-1125</a> &middot; <a class="phone" href="https://hotshotsauto.com">HotShotsAuto.com</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var RECEIVER_URL = "https://script.google.com/macros/s/AKfycbz_0YfJj9hScoierYKP5MXmwy3QUFpRFyBWmSJOh2LdDq2GouUg-iQC5t0pCxken8TI8Q/exec";
+        var STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC"];
+
+        function fillStates(sel, dflt) {
+          var html = '<option value="">Choose…</option>';
+          for (var i = 0; i < STATES.length; i++) {
+            html += '<option value="' + STATES[i] + '"' + (STATES[i] === dflt ? " selected" : "") + ">" + STATES[i] + "</option>";
+          }
+          sel.innerHTML = html;
+        }
+        fillStates(document.getElementById("idState"), "CO");
+        fillStates(document.getElementById("state"), "CO");
+        fillStates(document.getElementById("mState"), "CO");
+
+        // Intake code: from the link (?code=HS-XXXXXX), shown read-only when present.
+        var params = new URLSearchParams(window.location.search);
+        var code = (params.get("code") || "").trim().toUpperCase();
+        var codeValue = document.getElementById("codeValue");
+        var codeNote = document.getElementById("codeNote");
+        var codeFieldWrap = document.getElementById("codeFieldWrap");
+        var codeInput = document.getElementById("codeInput");
+        if (code) {
+          codeValue.textContent = code;
+          codeNote.textContent = "from your email — it is already attached to your answers below.";
+        } else {
+          codeValue.textContent = "None";
+          codeNote.textContent = "if your email from us included a code, type it in the box near the bottom.";
+          codeFieldWrap.classList.remove("hidden");
+        }
+        function currentCode() {
+          if (code) return code;
+          return (codeInput.value || "").trim().toUpperCase();
+        }
+        codeInput.addEventListener("input", function () {
+          var v = currentCode();
+          codeValue.textContent = v ? v : "None";
+        });
+
+        var noMiddle = document.getElementById("noMiddle");
+        var middleField = document.getElementById("middleName").closest(".field");
+        noMiddle.addEventListener("change", function () {
+          document.getElementById("middleName").disabled = noMiddle.checked;
+          if (noMiddle.checked) middleField.classList.remove("invalid");
+        });
+
+        var mailingDiff = document.getElementById("mailingDiff");
+        var mailingFields = document.getElementById("mailingFields");
+        mailingDiff.addEventListener("change", function () {
+          mailingFields.classList.toggle("hidden", !mailingDiff.checked);
+        });
+
+        // Photos: the original File objects are kept untouched until send.
+        // Nothing in this page draws them to a canvas, resizes, or
+        // recompresses them. On submit each original file is read as-is and
+        // its bytes are sent (base64) directly to the HotShots receiver,
+        // which saves the full-resolution file into the deal folder in
+        // Drive. Only the on-screen preview is scaled down, by CSS alone.
+        var MAX_PHOTO_BYTES = 100 * 1024 * 1024;
+        var heldFiles = { licenseFront: null, licenseBack: null, insuranceCardFront: null, insuranceCardBack: null };
+        var heldUrls = { licenseFront: null, licenseBack: null, insuranceCardFront: null, insuranceCardBack: null };
+        var heldDims = { licenseFront: null, licenseBack: null, insuranceCardFront: null, insuranceCardBack: null };
+
+        function fmtBytes(n) {
+          if (n < 1024) return n + " B";
+          if (n < 1024 * 1024) return Math.round(n / 1024) + " KB";
+          return (n / (1024 * 1024)).toFixed(1) + " MB";
+        }
+        function uploadRoot(key) { return document.querySelector('[data-upload="' + key + '"]'); }
+
+        function setPhoto(key, file) {
+          var root = uploadRoot(key);
+          var err = root.querySelector(".upload-error");
+          err.textContent = "";
+          err.classList.remove("show");
+          if (!file) return;
+          if (file.type && file.type.indexOf("image/") !== 0) {
+            err.textContent = "That file is not a photo. Please choose a photo of the card instead.";
+            err.classList.add("show");
+            return;
+          }
+          if (file.size > MAX_PHOTO_BYTES) {
+            err.textContent = "That photo is too large for this form to hold (" + fmtBytes(file.size) + "). Please choose the original photo instead of a scanned or edited copy.";
+            err.classList.add("show");
+            return;
+          }
+          if (heldUrls[key]) URL.revokeObjectURL(heldUrls[key]);
+          heldFiles[key] = file;
+          heldDims[key] = null;
+          heldUrls[key] = URL.createObjectURL(file);
+          var preview = root.querySelector(".upload-preview");
+          preview.querySelector("img").src = heldUrls[key];
+          updatePhotoMeta(key);
+          preview.classList.remove("hidden");
+          root.querySelector(".upload-empty").classList.add("hidden");
+          root.classList.remove("invalid");
+          // Read the true pixel size off the original file (display only, the
+          // file itself is not altered) so the buyer can see it is full size.
+          var probe = new Image();
+          probe.onload = function () {
+            if (heldFiles[key] === file) {
+              heldDims[key] = { w: probe.naturalWidth, h: probe.naturalHeight };
+              updatePhotoMeta(key);
+            }
+          };
+          probe.src = heldUrls[key];
+        }
+        function updatePhotoMeta(key) {
+          var f = heldFiles[key];
+          if (!f) return;
+          var meta = uploadRoot(key).querySelector(".file-meta");
+          meta.innerHTML = "";
+          var nameEl = document.createElement("strong");
+          nameEl.textContent = f.name || "photo";
+          meta.appendChild(nameEl);
+          var detail = " · " + fmtBytes(f.size);
+          if (heldDims[key]) detail += " · " + heldDims[key].w + " × " + heldDims[key].h + " pixels";
+          detail += " · original full-resolution file kept (the preview above is only shrunk to fit the screen)";
+          meta.appendChild(document.createTextNode(detail));
+        }
+        function clearPhoto(key) {
+          var root = uploadRoot(key);
+          if (heldUrls[key]) URL.revokeObjectURL(heldUrls[key]);
+          heldFiles[key] = null;
+          heldUrls[key] = null;
+          heldDims[key] = null;
+          var inputs = root.querySelectorAll('input[type="file"]');
+          for (var i = 0; i < inputs.length; i++) inputs[i].value = "";
+          var preview = root.querySelector(".upload-preview");
+          preview.querySelector("img").removeAttribute("src");
+          preview.classList.add("hidden");
+          root.querySelector(".upload-empty").classList.remove("hidden");
+        }
+        Object.keys(heldFiles).forEach(function (key) {
+          var root = uploadRoot(key);
+          var inputs = root.querySelectorAll('input[type="file"]');
+          for (var i = 0; i < inputs.length; i++) {
+            inputs[i].addEventListener("change", function () {
+              if (this.files && this.files[0]) setPhoto(key, this.files[0]);
+            });
+          }
+          root.querySelector(".remove-btn").addEventListener("click", function () { clearPhoto(key); });
+        });
+        function photoLine(label, key) {
+          var f = heldFiles[key];
+          if (!f) return "  " + label + ": (not added)";
+          var detail = fmtBytes(f.size);
+          if (heldDims[key]) detail += ", " + heldDims[key].w + " x " + heldDims[key].h + " pixels, full resolution";
+          return "  " + label + ": " + (f.name || "photo") + " (" + detail + ") - sent directly to HotShots at full resolution and saved into the deal folder";
+        }
+        function photoEntries() {
+          var entries = [];
+          var defs = [
+            ["licenseFront", "Driver license — front"],
+            ["licenseBack", "Driver license — back"],
+            ["insuranceCardFront", "Insurance card — front"],
+            ["insuranceCardBack", "Insurance card — back"]
+          ];
+          for (var i = 0; i < defs.length; i++) {
+            var key = defs[i][0];
+            if (key.indexOf("insurance") === 0 && noInsurance.checked) continue;
+            if (heldFiles[key]) entries.push({ key: key, label: defs[i][1], file: heldFiles[key] });
+          }
+          return entries;
+        }
+        function renderPhotoSaveList() {
+          var zone = document.getElementById("photoSaveZone");
+          var list = document.getElementById("photoSaveList");
+          var entries = photoEntries();
+          list.innerHTML = "";
+          zone.classList.toggle("hidden", !entries.length);
+          entries.forEach(function (entry) {
+            var row = document.createElement("div");
+            row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);";
+            var info = document.createElement("div");
+            info.style.cssText = "font-size:14px;overflow-wrap:anywhere;flex:1 1 220px;";
+            var title = document.createElement("strong");
+            title.textContent = entry.label;
+            info.appendChild(title);
+            var detail = " — " + (entry.file.name || "photo") + " · " + fmtBytes(entry.file.size);
+            if (heldDims[entry.key]) detail += " · " + heldDims[entry.key].w + " × " + heldDims[entry.key].h + " pixels";
+            detail += " · full original resolution";
+            info.appendChild(document.createTextNode(detail));
+            var link = document.createElement("a");
+            link.textContent = "Save original";
+            link.href = heldUrls[entry.key] || URL.createObjectURL(entry.file);
+            if (!heldUrls[entry.key]) heldUrls[entry.key] = link.href;
+            link.download = entry.file.name || (entry.key + ".jpg");
+            link.style.cssText = "display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:9px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;";
+            row.appendChild(info);
+            row.appendChild(link);
+            list.appendChild(row);
+          });
+        }
+        function relevantPhotos() {
+          var files = [];
+          if (heldFiles.licenseFront) files.push(heldFiles.licenseFront);
+          if (heldFiles.licenseBack) files.push(heldFiles.licenseBack);
+          if (!noInsurance.checked) {
+            if (heldFiles.insuranceCardFront) files.push(heldFiles.insuranceCardFront);
+            if (heldFiles.insuranceCardBack) files.push(heldFiles.insuranceCardBack);
+          }
+          return files;
+        }
+
+        var noInsurance = document.getElementById("noInsurance");
+        var insuranceFieldIds = ["insCompany", "insPolicy", "insExp", "insAgent", "insPhone"];
+        noInsurance.addEventListener("change", function () {
+          for (var i = 0; i < insuranceFieldIds.length; i++) {
+            var el = document.getElementById(insuranceFieldIds[i]);
+            el.disabled = noInsurance.checked;
+            el.closest(".field").classList.remove("invalid");
+          }
+          var slots = ["insuranceCardFront", "insuranceCardBack"];
+          for (var j = 0; j < slots.length; j++) {
+            var root = uploadRoot(slots[j]);
+            root.classList.toggle("is-off", noInsurance.checked);
+            root.classList.remove("invalid");
+            var inputs = root.querySelectorAll('input[type="file"]');
+            for (var k = 0; k < inputs.length; k++) inputs[k].disabled = noInsurance.checked;
+          }
+        });
+
+        function val(id) { return (document.getElementById(id).value || "").trim(); }
+        function fmtDate(iso) {
+          if (!iso) return "";
+          var p = iso.split("-");
+          if (p.length !== 3) return iso;
+          return p[1] + "/" + p[2] + "/" + p[0];
+        }
+
+        function validate() {
+          var missing = [];
+          var requiredIds = ["firstName", "lastName", "dob", "idState", "idNumber", "idExp", "street", "city", "state", "zip"];
+          if (!noMiddle.checked) requiredIds.splice(1, 0, "middleName");
+          if (mailingDiff.checked) requiredIds = requiredIds.concat(["mStreet", "mCity", "mState", "mZip"]);
+          if (!noInsurance.checked) requiredIds = requiredIds.concat(["insCompany", "insPolicy", "insExp"]);
+          var firstBad = null;
+          for (var i = 0; i < requiredIds.length; i++) {
+            var el = document.getElementById(requiredIds[i]);
+            var wrap = el.closest(".field");
+            var bad = !val(requiredIds[i]);
+            if (requiredIds[i] === "zip" || requiredIds[i] === "mZip") {
+              if (val(requiredIds[i]) && !/^\d{5}(-\d{4})?$/.test(val(requiredIds[i]))) bad = true;
+            }
+            wrap.classList.toggle("invalid", bad);
+            if (bad) {
+              missing.push(wrap.querySelector("label").textContent.replace(/\s*\(.*\)\s*/, "").trim());
+              if (!firstBad) firstBad = el;
+            }
+          }
+          var photoReqs = [["licenseFront", "Front of driver's license photo"]];
+          if (!noInsurance.checked) photoReqs.push(["insuranceCardFront", "Front of insurance card photo"]);
+          for (var p = 0; p < photoReqs.length; p++) {
+            var root = uploadRoot(photoReqs[p][0]);
+            var noPhoto = !heldFiles[photoReqs[p][0]];
+            root.classList.toggle("invalid", noPhoto);
+            if (noPhoto) {
+              missing.push(photoReqs[p][1]);
+              if (!firstBad) firstBad = root;
+            }
+          }
+          return { missing: missing, firstBad: firstBad };
+        }
+
+        function buildSummary() {
+          var c = currentCode();
+          var lines = [];
+          lines.push("HOTSHOTS AUTOMOTIVE - BUYER INTAKE");
+          lines.push("Intake code: " + (c || "(none given)"));
+          lines.push("");
+          lines.push("Name (exactly as on driver's license):");
+          lines.push("  First: " + val("firstName"));
+          lines.push("  Middle: " + (noMiddle.checked ? "(none on license)" : val("middleName")));
+          lines.push("  Last: " + val("lastName"));
+          lines.push("Date of birth: " + fmtDate(val("dob")));
+          lines.push("");
+          lines.push("Driver license / ID:");
+          lines.push("  Number: " + val("idNumber"));
+          lines.push("  Issuing state: " + val("idState"));
+          lines.push("  Expiration: " + fmtDate(val("idExp")));
+          lines.push("License photos (sent directly to HotShots at full resolution and saved into the deal folder):");
+          lines.push(photoLine("Front", "licenseFront"));
+          lines.push(photoLine("Back", "licenseBack"));
+          lines.push("");
+          lines.push("Legal (registering) address:");
+          lines.push("  " + val("street") + (val("apt") ? ", " + val("apt") : ""));
+          lines.push("  " + val("city") + ", " + val("state") + " " + val("zip"));
+          if (mailingDiff.checked) {
+            lines.push("Mailing address (different):");
+            lines.push("  " + val("mStreet") + (val("mApt") ? ", " + val("mApt") : ""));
+            lines.push("  " + val("mCity") + ", " + val("mState") + " " + val("mZip"));
+          } else {
+            lines.push("Mailing address: same as legal address");
+          }
+          lines.push("");
+          if (noInsurance.checked) {
+            lines.push("Insurance: buyer does not have insurance coverage yet.");
+          } else {
+            lines.push("Insurance:");
+            lines.push("  Company: " + val("insCompany"));
+            lines.push("  Policy number: " + val("insPolicy"));
+            lines.push("  Policy expiration: " + fmtDate(val("insExp")));
+            lines.push("  Agent: " + (val("insAgent") || "(not provided)"));
+            lines.push("  Agent / company phone: " + (val("insPhone") || "(not provided)"));
+            lines.push("Insurance card photos (sent directly to HotShots at full resolution and saved into the deal folder):");
+            lines.push(photoLine("Front", "insuranceCardFront"));
+            lines.push(photoLine("Back", "insuranceCardBack"));
+          }
+          lines.push("");
+          lines.push("Phone (optional): " + (val("phone") || "(not provided)"));
+          lines.push("Email (optional): " + (val("email") || "(not provided)"));
+          return lines.join("\n");
+        }
+
+        // Direct send to the HotShots receiver (a Google Apps Script web app
+        // deployed under the shop's Google account). The receiver creates or
+        // reuses the deal folder "<LAST>-<FIRST>-INTAKE-<CODE>" inside
+        // CAR DEALS - sold paperwork in Drive, writes the answers as
+        // "BUYER INTAKE ANSWERS - <CODE>.txt", and saves one Drive file per
+        // photo at full original resolution. There is no email step.
+        //
+        // The page is cross-origin to script.google.com, so the POST is sent
+        // with mode:"no-cors": the request goes out and fetch resolves when
+        // it has been dispatched, but the page cannot read the receiver's
+        // JSON response. A network failure rejects the promise, which is
+        // what drives the honest failure banner below. Nothing in the send
+        // navigates this page anywhere, so a failed send never loses the
+        // buyer's answers or photos.
+        function fileToBase64(file) {
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              var result = String(reader.result || "");
+              var comma = result.indexOf(",");
+              resolve(comma >= 0 ? result.slice(comma + 1) : result);
+            };
+            reader.onerror = function () { reject(reader.error || new Error("Could not read a photo file.")); };
+            reader.readAsDataURL(file);
+          });
+        }
+        function photoFileName(slotLabel, file) {
+          var last = (val("lastName") || "BUYER").toUpperCase().replace(/[^A-Z0-9]+/g, "");
+          var ext = "";
+          var orig = file.name || "";
+          var dot = orig.lastIndexOf(".");
+          if (dot > 0 && orig.length - dot <= 6) ext = orig.slice(dot).toLowerCase();
+          if (!ext) {
+            if (file.type === "image/png") ext = ".png";
+            else if (file.type === "image/heic") ext = ".heic";
+            else if (file.type === "image/webp") ext = ".webp";
+            else ext = ".jpg";
+          }
+          return slotLabel + " - " + last + ext;
+        }
+        // Slot names the receiver expects, mapped from this page's keys.
+        var PHOTO_SLOTS = [
+          { key: "licenseFront", slot: "licenseFront", label: "DRIVER LICENSE FRONT" },
+          { key: "licenseBack", slot: "licenseBack", label: "DRIVER LICENSE BACK" },
+          { key: "insuranceCardFront", slot: "insuranceFront", label: "INSURANCE CARD FRONT" },
+          { key: "insuranceCardBack", slot: "insuranceBack", label: "INSURANCE CARD BACK" }
+        ];
+        function buildPayload() {
+          var params = new URLSearchParams();
+          var c = currentCode();
+          params.set("code", c);
+          params.set("firstName", val("firstName"));
+          params.set("middleName", noMiddle.checked ? "(none on license)" : val("middleName"));
+          params.set("lastName", val("lastName"));
+          params.set("dateOfBirth", fmtDate(val("dob")));
+          params.set("licenseNumber", val("idNumber"));
+          params.set("licenseIssuingState", val("idState"));
+          params.set("licenseExpiration", fmtDate(val("idExp")));
+          params.set("streetAddress", val("street"));
+          params.set("aptUnit", val("apt"));
+          params.set("city", val("city"));
+          params.set("state", val("state"));
+          params.set("zipCode", val("zip"));
+          if (mailingDiff.checked) {
+            params.set("mailingStreetAddress", val("mStreet"));
+            params.set("mailingAptUnit", val("mApt"));
+            params.set("mailingCity", val("mCity"));
+            params.set("mailingState", val("mState"));
+            params.set("mailingZipCode", val("mZip"));
+          } else {
+            params.set("mailingAddress", "Same as legal (registering) address");
+          }
+          if (noInsurance.checked) {
+            params.set("insurance", "Buyer does not have insurance coverage yet");
+          } else {
+            params.set("insuranceCompany", val("insCompany"));
+            params.set("policyNumber", val("insPolicy"));
+            params.set("policyExpiration", fmtDate(val("insExp")));
+            params.set("agentName", val("insAgent"));
+            params.set("agentPhone", val("insPhone"));
+          }
+          params.set("phone", val("phone"));
+          params.set("email", val("email"));
+          params.set("answers", buildSummary());
+          return params;
+        }
+        function addPhotosToPayload(params) {
+          var chain = Promise.resolve();
+          PHOTO_SLOTS.forEach(function (def) {
+            if (def.key.indexOf("insurance") === 0 && noInsurance.checked) return;
+            var file = heldFiles[def.key];
+            if (!file) return;
+            chain = chain.then(function () {
+              return fileToBase64(file).then(function (b64) {
+                params.set("file_" + def.slot + "_data", b64);
+                params.set("file_" + def.slot + "_name", photoFileName(def.label, file));
+                params.set("file_" + def.slot + "_type", file.type || "image/jpeg");
+              });
+            });
+          });
+          return chain.then(function () { return params; });
+        }
+
+        var form = document.getElementById("intakeForm");
+        var errorBanner = document.getElementById("errorBanner");
+        var errorList = document.getElementById("errorList");
+        var doneBanner = document.getElementById("doneBanner");
+        var sendErrorBanner = document.getElementById("sendErrorBanner");
+        var copyZone = document.getElementById("copyZone");
+        var summaryOut = document.getElementById("summaryOut");
+        var copyBtn = document.getElementById("copyBtn");
+        var sendBtn = document.getElementById("sendBtn");
+        var sendStatus = document.getElementById("sendStatus");
+        var sending = false;
+
+        function markCopied() {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy my answers (for my records)"; }, 5000);
+        }
+        function tryCopy(text, onOk) {
+          function fallback() {
+            try {
+              summaryOut.focus();
+              summaryOut.select();
+              summaryOut.setSelectionRange(0, summaryOut.value.length);
+              if (document.execCommand("copy")) { onOk(); return; }
+            } catch (ignore) {}
+            copyBtn.textContent = "Copy did not work — tap the answers box, select all, and copy";
+            setTimeout(function () { copyBtn.textContent = "Copy my answers (for my records)"; }, 5000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onOk, fallback);
+          } else {
+            fallback();
+          }
+        }
+
+        function setSending(on) {
+          sending = on;
+          sendBtn.disabled = on;
+          sendBtn.textContent = on ? "Sending to HotShots — please wait…" : "Send my information to HotShots";
+          sendBtn.style.opacity = on ? "0.65" : "";
+          sendStatus.textContent = on
+            ? "Sending now — your answers and photos are going directly to HotShots. Keep this page open until you see the confirmation. Photos at full resolution can take a minute on a slow connection."
+            : "This checks your answers, then sends them — together with your license and insurance card photos at full original resolution — directly to HotShots, where they are saved into your deal folder. No email is involved. Please keep this page open until you see the confirmation below. Sending photos can take a minute on a slow connection.";
+        }
+        function showSendFailure() {
+          setSending(false);
+          doneBanner.classList.remove("show");
+          sendErrorBanner.classList.add("show");
+          try { summaryOut.value = buildSummary(); } catch (ignore) {}
+          copyZone.classList.remove("hidden");
+          try { renderPhotoSaveList(); } catch (ignore2) {}
+          sendErrorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (sending) return;
+          var result = validate();
+          if (result.missing.length) {
+            errorList.textContent = "Still needed: " + result.missing.join(", ") + ".";
+            errorBanner.classList.add("show");
+            errorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (result.firstBad && result.firstBad.focus) {
+              try { result.firstBad.focus({ preventScroll: true }); } catch (focusErr) {}
+            }
+            return;
+          }
+          errorBanner.classList.remove("show");
+          sendErrorBanner.classList.remove("show");
+          doneBanner.classList.remove("show");
+          setSending(true);
+          var params;
+          try {
+            params = buildPayload();
+          } catch (buildErr) {
+            showSendFailure();
+            return;
+          }
+          addPhotosToPayload(params).then(function (readyParams) {
+            return fetch(RECEIVER_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+              body: readyParams.toString()
+            });
+          }).then(function () {
+            // no-cors: the response is opaque, so a resolved fetch means the
+            // submission was dispatched to the receiver without a network
+            // error. Show the sent state and the buyer's own record copy.
+            setSending(false);
+            sendBtn.textContent = "Sent to HotShots";
+            summaryOut.value = buildSummary();
+            copyZone.classList.remove("hidden");
+            try { renderPhotoSaveList(); } catch (renderErr) {}
+            doneBanner.classList.add("show");
+            setTimeout(function () {
+              doneBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 150);
+          }).catch(function () {
+            showSendFailure();
+          });
+        });
+
+        var downloadBtn = document.getElementById("downloadBtn");
+        downloadBtn.addEventListener("click", function () {
+          try {
+            summaryOut.value = buildSummary();
+            var c = currentCode();
+            var name = "HotShots-buyer-intake" + (c ? "-" + c : "") + ".txt";
+            var blob = new Blob([summaryOut.value], { type: "text/plain;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            downloadBtn.textContent = "Downloaded — this copy is for your own records";
+            setTimeout(function () { downloadBtn.textContent = "Download my answers as a file"; }, 5000);
+          } catch (err) {
+            downloadBtn.textContent = "Download did not work — use Copy my answers instead";
+            setTimeout(function () { downloadBtn.textContent = "Download my answers as a file"; }, 5000);
+          }
+        });
+
+        copyBtn.addEventListener("click", function () {
+          summaryOut.value = buildSummary();
+          tryCopy(summaryOut.value, markCopied);
+        });
+
+        // Clear a field's error as soon as the buyer fixes it.
+        form.addEventListener("input", function (e) {
+          var wrap = e.target.closest ? e.target.closest(".field") : null;
+          if (wrap && e.target.value && e.target.value.trim()) wrap.classList.remove("invalid");
+        });
+      })();
+    </script>
+  </body>
+</html>
