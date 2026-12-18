@@ -162,7 +162,7 @@
         background: var(--surface); color: var(--ink);
         font-size: 15.5px; font-weight: 650; font-family: inherit; padding: 10px 16px; margin-top: 10px;
       }
-      .sendnote { color: var(--ink-soft); font-size: 13.5px; text-align: center; margin: 12px 4px 0; }
+     .sendnote{color:#ED742D;font-size:19.2px;font-weight:700;text-transform:uppercase;text-align:center;margin-top:12px;margin-right:4px;margin-bottom:0;margin-left:4px;}
 
       .banner { border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; font-size: 15px; border: 1.5px solid; display: none; }
       .banner.show { display: block; }
@@ -429,11 +429,18 @@
           <p class="hint">Only if you would like us to have them. Neither is required.</p>
           <div class="grid">
             <div class="field">
-              <label for="phone">Phone <span class="opt">(optional)</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+              <label
+                for="phone">Phone</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+/>                
             </div>
             <div class="field">
-              <label for="email">Email <span class="opt">(optional)</span></label>
+              <label
+                for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" />
             </div>
           </div>
