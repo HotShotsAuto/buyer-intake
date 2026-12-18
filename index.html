@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+        <meta  http-equiv="Cache-Control"  content="no-cache,  no-store,  must-revalidate"  />
+    <meta  http-equiv="Pragma"  content="no-cache"  />
+    <meta  http-equiv="Expires"  content="0"  />
     <link rel="icon" type="image/png" href="favicon.png" />
     <title>HotShots Buyer Intake</title>
     <style>
@@ -191,7 +194,7 @@
       <header class="top">
         <div class="brand">HotShots Automotive</div>
         <h1>Buyer information form</h1>
-        <p class="lede">Fill this in at home before you come in, and we will have your paperwork started when you arrive. <strong>Type your name exactly as it appears on your driver's license.</strong> Add photos of your license and your insurance card below. When you tap Send at the bottom, your answers and your photos go <strong>directly to HotShots</strong> and are saved into your deal folder. No email is needed and nothing is sent by email. Photos are sent at their full original resolution, never resized or compressed, so the small print stays readable.</p>
+             <p  class="lede">Fill  this  in  before  you  come  in  -  we  will  start  your  paperwork.  <strong>Type  your  name  exactly  as  it  appears  on  your  license.</strong>  Add  photos  of  your  license  and  insurance  card  below.  When  you  tap  Send,  your  answers  and  photos  go  <strong>directly  to  HotShots</strong>  -  no  email  needed.  Photos  stay  at  full  resolution,  so  small  print  stays  readable.</p
       </header>
 
       
@@ -199,7 +202,7 @@
       <form id="intakeForm" novalidate>
         <section class="card">
           <h2>Your name, as on your license</h2>
-          <p class="hint">All three boxes, spelled the way your driver's license spells them.</p>
+                 <p  class="hint">Spell  all  three  as  on  your  license.</p
           <div class="grid">
             <div class="field" data-req>
               <label for="firstName">First name</label>
@@ -225,7 +228,7 @@
 
         <section class="card">
           <h2>Your license / ID</h2>
-          <p class="hint">We use this for the title and registration paperwork.</p>
+                 <p  class="hint">For  your  title  and  registration.</p
           <div class="grid">
             <div class="field" data-req>
               <label for="dob">Date of birth</label>
@@ -251,8 +254,8 @@
 
           <div class="upload-block">
             <h3>Photo of your license</h3>
-            <p class="hint">Take a photo or choose one from your device. Lay the license flat, avoid glare, and make sure all four corners and all the text show. Your photo is sent exactly as taken, at its original full resolution. It is never resized or compressed, so the small print stays readable. When you tap Send, it goes directly to HotShots and is saved into your deal folder.</p>
-            <div class="upload-grid">
+           <p  class="hint">Lay  it  flat,  avoid  glare,  and  show  all  four  corners  and  text.  Sent  at  full  resolution  -  never  resized  or  compressed.</p
+           
               <div class="upload" data-upload="licenseFront" data-label="Front of driver's license photo">
                 <div class="upload-head"><span class="upload-title">Front of license</span><span class="upload-req">Needed</span></div>
                 <div class="upload-actions">
@@ -291,7 +294,7 @@
 
         <section class="card">
           <h2>Your home address</h2>
-          <p class="hint">The address where the vehicle will be registered, as shown on your license.</p>
+         <p  class="hint">Where  the  vehicle  will  be  registered,  as  on  your  license.</p
           <div class="grid">
             <div class="field full" data-req>
               <label for="street">Street address</label>
@@ -351,7 +354,7 @@
 
         <section class="card" id="insuranceSection">
           <h2>Your insurance</h2>
-          <p class="hint">The company and policy details from your insurance card, plus a photo of the card itself.</p>
+         <p  class="hint">From  your  insurance  card,  plus  a  photo  of  the  card.</p
           <label class="checkrow" style="margin-top:0;">
             <input type="checkbox" id="noInsurance" />
             <span>I do not have insurance coverage yet</span>
@@ -385,7 +388,7 @@
 
             <div class="upload-block">
               <h3>Photo of your insurance card</h3>
-              <p class="hint">Take a photo or choose one from your device. Make sure the company name, policy number, and dates are readable. Like the license photos, the card photo is sent at its original full resolution, never resized or compressed. When you tap Send, it goes directly to HotShots and is saved into your deal folder.</p>
+             <p  class="hint">Make  sure  the  company,  policy  number,  and  dates  are  readable.  Sent  at  full  resolution  -  never  resized  or  compressed.</p
               <div class="upload-grid">
                 <div class="upload" data-upload="insuranceCardFront" data-label="Front of insurance card photo">
                   <div class="upload-head"><span class="upload-title">Front of card</span><span class="upload-req">Needed</span></div>
@@ -426,7 +429,7 @@
 
         <section class="card">
           <h2>How to reach you</h2>
-          <p class="hint">Only if you would like us to have them. Neither is required.</p>
+         <p  class="hint">Only  if  you  would  like  -  neither  is  required.</p
           <div class="grid">
             <div class="field">
               <label
@@ -455,19 +458,19 @@
 
         <div class="actions">
           <button type="submit" class="primary" id="sendBtn">Send my information to HotShots</button>
-          <p class="sendnote" id="sendStatus">This checks your answers, then sends them — together with your license and insurance card photos at full original resolution — directly to HotShots, where they are saved into your deal folder. No email is involved. Please keep this page open until you see the confirmation below. Sending photos can take a minute on a slow connection.</p>
+         <p  class="sendnote"  id="sendStatus">We  check  your  answers,  then  send  them  -  with  your  photos  at  full  resolution  -  directly  to  HotShots.  No  email  involved.  Keep  this  page  open  until  you  see  the  confirmation.  Photos  can  take  a  minute  on  a  slow  connection.</p
         </div>
       </form>
 
       <div class="banner ok" id="doneBanner" role="status">
         <p class="big">Sent — thank you</p>
-        <p>Your information was sent directly to HotShots Automotive and is being saved into your deal folder, including your license and insurance card photos at full original resolution. You are done — no email is needed. If we need anything else, we will contact you. Questions? Call us at <strong>303-617-1125</strong>.</p>
+<p>Sent  directly  to  HotShots  and  saved  to  your  deal  folder,  photos  included  at  full  resolution.  You  are  done  -  no  email  needed.  Questions?  Call  <strong>303-617-1125</strong>.</p>
         <p>Your answers are shown below for your own records.</p>
       </div>
 
       <div class="banner warn" id="sendErrorBanner" role="alert">
         <p class="big">Your information could not be sent</p>
-        <p>The send did not complete, so nothing was saved yet. Please check your connection and tap <strong>Send my information to HotShots</strong> again. Your answers and photos are still on this page — nothing is lost. If it still does not go through, call HotShots at <strong>303-617-1125</strong> and we will take your information another way.</p>
+      <p>Nothing  was  saved  yet.  Check  your  connection  and  tap  <strong>Send  my  information  to  HotShots</strong>  again  -  your  answers  and  photos  are  still  here.  If  it  still  will  not  send,  call  <strong>303-617-1125</strong>  and  we  will  take  your  information  another  way.</p>
       </div>
 
       <div id="copyZone" class="hidden">
@@ -476,7 +479,7 @@
         <button type="button" class="secondary" id="downloadBtn">Download my answers as a file</button>
         <div id="photoSaveZone" class="hidden" style="margin-top:18px; border:1.5px solid var(--ok-line); background:var(--ok-bg); border-radius:12px; padding:14px 16px;">
           <p style="margin:0 0 6px; font-weight:800; font-size:16px;">Your photos</p>
-          <p style="margin:0 0 10px; font-size:14px; color:var(--ink-soft);">These are the original files you added, at full original resolution. On a successful send they go directly to HotShots and are saved into your deal folder. Use Save original if you also want a copy of a file on your own device — it saves the untouched camera file, never a resized or compressed copy.</p>
+          <p style="margin:0 0 10px; font-size:14px; color:var(--ink-soft);">These  are  your  original  files,  at  full  resolution.  Use  Save  original  to  keep  a  copy  on  your  device  -  it  is  the  untouched  file,  never  resized  or  compressed.</p>
           <div id="photoSaveList"></div>
         </div>
       </div>
@@ -925,16 +928,16 @@
           sendBtn.textContent = on ? "Sending to HotShots — please wait…" : "Send my information to HotShots";
           sendBtn.style.opacity = on ? "0.65" : "";
           sendStatus.textContent = on
-            ? "Sending now — your answers and photos are going directly to HotShots. Keep this page open until you see the confirmation. Photos at full resolution can take a minute on a slow connection."
-            : "This checks your answers, then sends them — together with your license and insurance card photos at full original resolution — directly to HotShots, where they are saved into your deal folder. No email is involved. Please keep this page open until you see the confirmation below. Sending photos can take a minute on a slow connection.";
+            ? "Sending  now  -  keep  this  page  open  until  you  see  the  confirmation.  Photos  can  take  a  minute  on  a  slow  connection.";
+            : "We  check  your  answers,  then  send  them  -  with  your  photos  at  full  resolution  -  directly  to  HotShots.  No  email  involved.  Keep  this  page  open  until  you  see  the  confirmation.  Photos  can  take  a  minute  on  a  slow  connection.";
         }
         function showSendFailure() {
           setSending(false);
           doneBanner.classList.remove("show");
           sendErrorBanner.classList.add("show");
           try { summaryOut.value = buildSummary(); } catch (ignore) {}
-          copyZone.classList.remove("hidden");
-          try { renderPhotoSaveList(); } catch (ignore2) {}
+         copyZone.classList.remove("hidden");
+            try  {  renderPhotoSaveList();  }  catch  (ignore2)  {}
           sendErrorBanner.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
